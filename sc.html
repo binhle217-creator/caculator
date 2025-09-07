@@ -1,0 +1,121 @@
+<!--
+  Simple Calculator - Open Source
+  Copyright (c) 2025 [BINHLE]
+  Released under the MIT License
+  https://opensource.org/licenses/MIT
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Simple caculator</title>
+    <meta charset="UTF-8">
+    </head>
+    <body>
+      <h2>SIMPLE CACULATOR</h2>
+      <input type="number" id="1st"placeholder="Input the first number">
+      <br>
+      <input type="number" id="2nd"placeholder="Input the second number">
+      <br>
+      Result:(<button onclick="doBack()">Use now</button>)
+      <br>
+      <input type="text" id="result" placeholder="Result" readonly style="width :300px;">
+      <br>
+      <button onclick="doSum()">+</button>
+      <button onclick="doMinus()">-</button>
+      <button onclick="doMultiply()">*</button>
+      <button onclick="doDivide()">/</button>
+      <button onclick="doTherest()">%</button>
+      <br>
+      <button onclick="doSquared()">^2</button>
+      <button onclick="doCubed()">^3</button>
+      <button onclick="doFraction()">1/x</button>
+      <script>
+        function doSum(){
+          let a=parseFloat(document.getElementById("1st").value);
+          let b=parseFloat(document.getElementById("2nd").value);
+          if (isNaN(a) || isNaN(b)){
+            document.getElementById("result").value="Please input 2 numbers" ;
+            return;}
+          let result =parseFloat(a + b);
+          document.getElementById("result").value=result;
+        }
+        function doMinus(){
+          let a=parseFloat(document.getElementById("1st").value);
+          let b=parseFloat(document.getElementById("2nd").value);
+          if (isNaN(a) || isNaN(b)){
+            document.getElementById("result").value="Please input 2 numbers" ;
+            return;}
+          let result =parseFloat(a - b);
+          document.getElementById("result").value=result;
+        }
+        function doMultiply(){
+          let a=parseFloat(document.getElementById("1st").value);
+          let b=parseFloat(document.getElementById("2nd").value);
+          if (isNaN(a) || isNaN(b)){
+            document.getElementById("result").value="Please input 2 numbers" ;
+            return;}
+          let result =parseFloat(a * b);
+          document.getElementById("result").value=result;
+        }
+        function doDivide(){
+          let a=parseFloat(document.getElementById("1st").value);
+          let b=parseFloat(document.getElementById("2nd").value);
+          if (isNaN(a) || isNaN(b)){
+            document.getElementById("result").value="Please input 2 numbers" ;
+            return;}
+            if(b===0){
+                document.getElementById("result").value="Can not divide by zero";
+                return;
+            }
+          let result =parseFloat(a / b);
+          document.getElementById("result").value=result;
+        }
+        function doTherest(){
+          let a=parseFloat(document.getElementById("1st").value);
+          let b=parseFloat(document.getElementById("2nd").value);
+          if (isNaN(a) || isNaN(b)){
+            document.getElementById("result").value="Please input 2 numbers" ;
+            return;}
+            if(a<b){
+                document.getElementById("result").value="The first number must bigger than the second number"
+                return;
+            }
+          let result =a % b;
+          document.getElementById("result").value=result;
+        }
+        function doSquared(){
+          let a=parseFloat(document.getElementById("1st").value);
+          if (isNaN(a)){
+            document.getElementById("result").value="Please input a number" ;
+            return;}
+          let result =parseFloat(a*a);
+          document.getElementById("result").value=result;
+        }
+        function doCubed(){
+          let a=parseFloat(document.getElementById("1st").value);
+          if (isNaN(a)){
+            document.getElementById("result").value="Please input a number" ;
+            return;}
+          let result =parseFloat(a*a*a);
+          document.getElementById("result").value=result;
+        }
+        function doFraction(){
+          let a=parseFloat(document.getElementById("1st").value);
+          if (isNaN(a)){
+            document.getElementById("result").value="Please input a number" ;
+            return;}
+          let result =parseFloat(1 / a);
+          document.getElementById("result").value=result;
+        }
+        function doBack(){
+            let result= document.getElementById("result").value;
+            if (result==="" || isNaN(result)){
+                document.getElementById("result").value="No valid result";
+                return;
+            }
+            document.getElementById("1st").value=result;
+            document.getElementById("2nd").value="";}
+            
+            </script>
+      </body>
+ </html>
